@@ -77,7 +77,7 @@ return {
 
   { "ryanoasis/vim-devicons" },
 
-  { "folke/tokyonight.nvim" },
+  { "ellisonleao/gruvbox.nvim" },
 
   { "folke/persistence.nvim",
     event = "BufReadPre",
@@ -172,7 +172,7 @@ return {
     config = function()
       require("lualine").setup({
         options = {
-          theme = "tokyonight",
+          theme = "gruvbox",
         },
       })
     end

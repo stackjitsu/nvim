@@ -93,6 +93,10 @@ vim.keymap.set("n", "<C-l>", "<C-w>l")
 vim.keymap.set("n", "<leader>w", ":w<CR>")
 vim.keymap.set("n", "<leader>q", ":q<CR>")
 
+-- Java compile/run keymaps (terminal split workflow)
+vim.keymap.set("n", "<leader>jc", "<cmd>split | term javac %<CR>", { silent = true })
+vim.keymap.set("n", "<leader>jr", "<cmd>split | term java %:r<CR>", { silent = true })
+
 -- Go test/build keymaps (terminal split workflow)
 vim.keymap.set("n", "<leader>tt", "<cmd>split | term go test ./...<CR>", { silent = true })
 vim.keymap.set("n", "<leader>tf", "<cmd>split | term go test -v .<CR>", { silent = true })
@@ -111,4 +115,4 @@ vim.keymap.set("n", "<F12>", function()
   end
 end)
 
-vim.cmd.colorscheme("tokyonight")
+vim.cmd.colorscheme("gruvbox")

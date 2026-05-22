@@ -10,6 +10,16 @@ return {
       ensure_installed = { "gopls", "lua_ls", "jdtls" },
     })
 
+    local registry = require("mason-registry")
+    local function ensure_installed(packages)
+      for _, pkg in ipairs(packages) do
+        if not registry.is_installed(pkg) then
+          registry.get_package(pkg):install()
+        end
+      end
+    end
+    ensure_installed({ "google-java-format" })
+
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
       callback = function(event)

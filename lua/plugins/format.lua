@@ -6,6 +6,7 @@ return {
         go = { "goimports", "gofmt" },
         lua = { "stylua" },
         rust = { "rustfmt" },
+        java = { "google-java-format" },
       },
       format_on_save = {
         timeout_ms = 3000,

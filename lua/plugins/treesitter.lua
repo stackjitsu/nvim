@@ -7,7 +7,7 @@ return {
 
     vim.schedule(function()
       require("nvim-treesitter").install({
-        "go", "java", "lua", "rust", "toml", "vim", "vimdoc", "html", "json", "yaml",
+        "c", "cpp", "go", "java", "lua", "odin", "rust", "toml", "vim", "vimdoc", "html", "json", "yaml",
       })
     end)
 

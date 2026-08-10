@@ -54,6 +54,21 @@ vim.opt.signcolumn = "yes"
 vim.opt.updatetime = 50
 -- vim.opt.colorcolumn = "80"
 
+-- Capital WASD movement layer
+-- Lowercase w/a/s/d keep their normal Vim behavior.
+-- Modes: normal, visual/select, and operator-pending.
+vim.keymap.set({ "n", "x", "o" }, "W", "k", { desc = "WASD: move up" })
+vim.keymap.set({ "n", "x", "o" }, "A", "h", { desc = "WASD: move left" })
+vim.keymap.set({ "n", "x", "o" }, "S", "j", { desc = "WASD: move down" })
+vim.keymap.set({ "n", "x", "o" }, "D", "l", { desc = "WASD: move right" })
+
+-- Preserve displaced capital Vim commands.
+-- These use non-recursive mappings, so the right-hand side calls the original command.
+vim.keymap.set({ "n", "x", "o" }, "<leader>mW", "W", { desc = "Original W: next WORD" })
+vim.keymap.set("n", "<leader>mA", "A", { desc = "Original A: append at end of line" })
+vim.keymap.set("n", "<leader>mS", "S", { desc = "Original S: substitute line" })
+vim.keymap.set("n", "<leader>mD", "D", { desc = "Original D: delete to end of line" })
+
 vim.keymap.set("n", "<leader>pv", "<cmd>NvimTreeToggle<CR>")
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")

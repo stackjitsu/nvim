@@ -6,12 +6,15 @@ return {
     config = function()
       vim.g.rustaceanvim = {
         server = {
+          root_dir = function()
+            return vim.fn.getcwd()
+          end,
           default_settings = {
             ["rust-analyzer"] = {
               cargo = {
                 allFeatures = true,
               },
-              checkOnSave = true,
+              checkOnSave = false,
               check = {
                 command = "clippy",
               },

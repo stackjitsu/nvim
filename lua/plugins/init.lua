@@ -12,18 +12,57 @@ return {
     opts = {},
   },
 
-  { "folke/snacks.nvim",
+  {
+    "dmtrKovalenko/fff.nvim",
+    build = function()
+      require("fff.download").download_or_build_binary()
+    end,
+    opts = {},
+    lazy = false,
+    keys = {
+      {
+        "<leader>ff",
+        function()
+          require("fff").find_files()
+        end,
+        desc = "Find files",
+      },
+      {
+        "<leader>fg",
+        function()
+          require("fff").live_grep()
+        end,
+        desc = "Live grep",
+      },
+      {
+        "<leader>fz",
+        function()
+          require("fff").live_grep({ grep = { modes = { "fuzzy", "plain" } } })
+        end,
+        desc = "Fuzzy grep",
+      },
+      {
+        "<leader>fw",
+        function()
+          require("fff").live_grep_under_cursor()
+        end,
+        mode = { "n", "x" },
+        desc = "Grep word/selection",
+      },
+      {
+        "<leader>fR",
+        function()
+          require("fff").scan_files()
+        end,
+        desc = "FFF rescan files",
+      },
+    },
+  },
+
+  {
+    "folke/snacks.nvim",
     opts = {
       input = {},
-      picker = {
-        win = {
-          input = {
-            keys = {
-              ["<a-a>"] = { "opencode_send", mode = { "n", "i" } },
-            },
-          },
-        },
-      },
     },
   },
 
@@ -76,6 +115,8 @@ return {
   },
 
   { "ryanoasis/vim-devicons" },
+
+  { "tpope/vim-commentary" },
 
   { "ellisonleao/gruvbox.nvim" },
 
@@ -135,7 +176,7 @@ return {
         detection_methods = { "lsp", "pattern" },
         patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn", "Makefile", "package.json", "go.mod" },
       })
-      vim.keymap.set("n", "<leader>sp", "<cmd>Telescope projects<cr>")
+      vim.keymap.set("n", "<leader>sp", "<cmd>lua require('snacks').picker.projects()<cr>")
     end
   },
 
@@ -158,8 +199,7 @@ return {
             "",
           },
           center = {
-            { icon = " ", desc = "Find File          ", key = "SPC ff", action = "Telescope find_files" },
-            { icon = " ", desc = "Recent Files       ", key = "SPC f r", action = "Telescope oldfiles" },
+            { icon = " ", desc = "Find File          ", key = "SPC ff", action = "lua require('fff').find_files()" },
             { icon = " ", desc = "New File           ", key = "SPC f n", action = "ene" },
           },
           footer = { "nvim-config" }

@@ -7,7 +7,7 @@ return {
   config = function()
     require("mason").setup({})
     require("mason-lspconfig").setup({
-      ensure_installed = { "gopls", "lua_ls", "jdtls" },
+      ensure_installed = { "gopls", "lua_ls", "clangd" },
       automatic_enable = false,
     })
 
@@ -35,7 +35,12 @@ return {
       end,
     })
 
+    local cwd_root = function(_, on_dir)
+      on_dir(vim.fn.getcwd())
+    end
+
     vim.lsp.config("gopls", {
+      root_dir = cwd_root,
       settings = {
         gopls = {
           staticcheck = true,
@@ -50,10 +55,63 @@ return {
       },
     })
 
-    vim.lsp.config("lua_ls", {})
-    vim.lsp.config("jdtls", {})
+    vim.lsp.config("lua_ls", {
+      root_dir = cwd_root,
+      settings = {
+        Lua = {
+          runtime = { version = "LuaJIT" },
+          workspace = {
+            checkThirdParty = false,
+            library = { vim.env.VIMRUNTIME },
+          },
+        },
+      },
+    })
 
-    vim.lsp.enable({ "gopls", "lua_ls", "jdtls" })
+    vim.lsp.config("clangd", {
+      root_dir = cwd_root,
+      cmd = { "clangd", "--background-index", "--clang-tidy", "--completion-style=detailed" },
+    })
+
+    vim.lsp.config("hyprlang", {
+      cmd = { "hyprls" },
+      filetypes = { "hyprlang", "conf" },
+      root_dir = cwd_root,
+    })
+
+    vim.lsp.config("nixd", {
+      filetypes = { "nix" },
+      root_dir = cwd_root,
+    })
+
+    local ols_root = function(bufnr, on_dir)
+      local fname = vim.api.nvim_buf_get_name(bufnr)
+      local root = vim.fs.root(fname, { "ols.json", ".git" })
+      on_dir(root or vim.fn.getcwd())
+    end
+
+    vim.lsp.config("ols", {
+      cmd = { "ols" },
+      filetypes = { "odin" },
+      root_dir = ols_root,
+      settings = {
+        enable_semantic_tokens = false,
+        enable_document_symbols = true,
+        enable_hover = true,
+        enable_snippets = true,
+      },
+    })
+
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "odin",
+      callback = function()
+        vim.bo.shiftwidth = 4
+        vim.bo.tabstop = 4
+        vim.bo.expandtab = false
+      end,
+    })
+
+    vim.lsp.enable({ "gopls", "lua_ls", "clangd", "hyprlang", "nixd", "ols" })
 
     vim.diagnostic.config({
       virtual_text = true,
